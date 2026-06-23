@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sumum.wechat.mapper.WxUserMapper">
+
+    <resultMap type="WxUser" id="WxUserResult">
+        <id     property="id"             column="id"              />
+        <result property="openid"         column="openid"          />
+        <result property="unionId"        column="union_id"        />
+        <result property="sessionKey"     column="session_key"     />
+        <result property="nickname"       column="nickname"        />
+        <result property="avatarUrl"      column="avatar_url"      />
+        <result property="phone"          column="phone"           />
+        <result property="gender"         column="gender"          />
+        <result property="country"        column="country"         />
+        <result property="province"       column="province"        />
+        <result property="city"           column="city"            />
+        <result property="language"       column="language"        />
+        <result property="userId"         column="user_id"         />
+        <result property="status"         column="status"          />
+        <result property="lastLoginTime"  column="last_login_time" />
+        <result property="lastLoginIp"    column="last_login_ip"   />
+        <result property="createTime"     column="create_time"     />
+        <result property="updateTime"     column="update_time"     />
+    </resultMap>
+
+</mapper>

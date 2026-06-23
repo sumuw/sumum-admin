@@ -1,0 +1,45 @@
+<!--
+  微信小程序登录页面示例
+  pages/login/login.wxml
+-->
+
+<view class="container">
+  <view class="logo">
+    <image src="/images/logo.png" mode="aspectFit"></image>
+  </view>
+
+  <view class="title">欢迎使用若依小程序</view>
+
+  <!-- 微信登录按钮 -->
+  <button 
+    class="btn-login" 
+    type="primary" 
+    bindtap="handleLogin"
+    loading="{{loginLoading}}"
+  >
+    微信登录
+  </button>
+
+  <!-- 获取手机号按钮 -->
+  <button 
+    class="btn-phone" 
+    open-type="getPhoneNumber" 
+    bindgetphonenumber="handleGetPhoneNumber"
+  >
+    手机号快捷登录
+  </button>
+
+  <!-- 用户信息（登录后显示） -->
+  <view class="user-info" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <view class="nickname">{{userInfo.nickname}}</view>
+    <view class="phone" wx:if="{{userInfo.phone}}">手机号：{{userInfo.phone}}</view>
+  </view>
+
+  <!-- 订阅消息测试 -->
+  <view class="subscribe-section" wx:if="{{userInfo}}">
+    <button class="btn-subscribe" bindtap="handleSubscribe">
+      订阅消息通知
+    </button>
+  </view>
+</view>

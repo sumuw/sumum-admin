@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sumum.pay.mapper.PayNotifyLogMapper">
+
+    <resultMap type="PayNotifyLog" id="PayNotifyLogResult">
+        <id     property="id"            column="id"             />
+        <result property="orderNo"       column="order_no"       />
+        <result property="tradeNo"       column="trade_no"       />
+        <result property="channelCode"   column="channel_code"   />
+        <result property="notifyType"    column="notify_type"    />
+        <result property="notifyData"    column="notify_data"    />
+        <result property="processStatus" column="process_status" />
+        <result property="processResult" column="process_result" />
+        <result property="notifyTime"    column="notify_time"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+</mapper>

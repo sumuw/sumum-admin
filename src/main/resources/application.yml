@@ -1,0 +1,149 @@
+# 应用配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# Spring配置
+spring:
+  application:
+    name: sumum-admin
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/sumum?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: root
+    password: root
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+    timeout: 10s
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.sumum.system.domain
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: delFlag
+      logic-delete-value: 2
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# JWT配置
+jwt:
+  header: Authorization
+  secret: sumum-admin-secret-key-2024
+  expiration: 86400000  # 24小时
+
+# 日志配置
+logging:
+  level:
+    com.sumum: debug
+    org.springframework: warn
+
+# XXL-JOB配置
+xxl:
+  job:
+    admin:
+      addresses: http://127.0.0.1:8080/xxl-job-admin  # xxl-job-admin调度中心地址
+    executor:
+      appname: sumum-admin-executor                    # 执行器AppName
+      ip:                                               # 执行器IP（默认自动获取）
+      port: 9999                                        # 执行器端口（默认9999）
+      logpath: /data/applogs/xxl-job/jobhandler          # 执行器日志路径
+      logretentiondays: 30                              # 日志保留天数
+    accessToken: default_token                          # 令牌（需与调度中心一致）
+
+# 支付配置
+pay:
+  wechat:
+    h5:
+      appId: wx1234567890abcdef        # 微信H5支付AppID
+      mchId: 1234567890                 # 微信商户号
+      apiKey: your_api_key_here         # API密钥
+      apiSecret: your_api_secret_here   # API密钥
+      certPath: /path/to/cert.p12       # 证书路径
+      notifyUrl: http://your-domain/pay/notify/wechat  # 异步通知地址
+    mini:
+      appId: wx1234567890abcdef        # 微信小程序AppID
+      mchId: 1234567890                 # 微信商户号
+      apiKey: your_api_key_here         # API密钥
+      apiSecret: your_api_secret_here   # API密钥
+      certPath: /path/to/cert.p12       # 证书路径
+      notifyUrl: http://your-domain/pay/notify/wechat  # 异步通知地址
+  alipay:
+    h5:
+      appId: 2021001234567890           # 支付宝AppID
+      apiSecret: your_private_key       # 应用私钥
+      apiKey: your_alipay_public_key    # 支付宝公钥
+      notifyUrl: http://your-domain/pay/notify/alipay  # 异步通知地址
+      returnUrl: http://your-domain/pay/return/alipay  # 同步返回地址
+
+# OSS配置（配置文件方式）
+oss:
+  enabled: true                              # 是否启用
+  type: aliyun                               # 存储类型（aliyun/qcloud/minio）
+  endpoint: oss-cn-hangzhou.aliyuncs.com     # 阿里云OSS端点
+  accessKeyId: your_access_key_id            # AccessKey ID
+  accessKeySecret: your_access_key_secret    # AccessKey Secret
+  bucketName: your_bucket_name               # Bucket名称
+  prefix: uploads                            # 文件前缀
+  domain:                                    # 自定义域名（可选）
+  https: false                               # 是否使用HTTPS
+
+# 微信小程序配置
+wx:
+  mini:
+    appId: wx1234567890abcdef        # 小程序AppID
+    appSecret: your_app_secret_here  # 小程序AppSecret
+    token: your_token_here           # 消息校验Token
+    aesKey: your_aes_key_here        # 消息加密Key
+
+# 验证码配置
+captcha:
+  enabled: true                              # 是否开启验证码功能
+  # 图形验证码配置
+  image:
+    enabled: true                            # 是否开启图形验证码
+    type: math                               # 验证码类型（math计算, char字符）
+    length: 4                                # 验证码长度（字符类型时生效）
+    width: 111                               # 图片宽度
+    height: 36                               # 图片高度
+    expire-seconds: 120                      # 过期时间（秒）
+  # 短信验证码配置
+  sms:
+    enabled: true                            # 是否开启短信验证码
+    length: 6                                # 验证码长度
+    expire-seconds: 300                      # 过期时间（秒）
+    daily-max-count: 10                      # 每日最大发送次数
+    interval-seconds: 60                     # 发送间隔（秒）
+    platform: aliyun                         # 短信平台（aliyun）
+    # 阿里云短信配置
+    aliyun:
+      accessKeyId: your_access_key_id        # AccessKey ID
+      accessKeySecret: your_access_key_secret # AccessKey Secret
+      signName: 你的短信签名                  # 短信签名
+      templateCode: SMS_123456789            # 验证码模板CODE
+      endpoint: dysmsapi.aliyuncs.com        # 短信API域名
+
+# 数据权限配置（可插拔）
+system:
+  data-scope:
+    enabled: true                              # 是否启用数据权限（true启用，false关闭）
